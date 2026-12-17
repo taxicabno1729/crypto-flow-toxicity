@@ -25,7 +25,11 @@ def load(path: Path = DATA) -> pd.DataFrame:
     df["price"] = df["price"].astype(float)
     df["qty"] = df["qty"].astype(float)
     df["timestamp_ms"] = df["timestamp_ms"].astype("int64")
-    df = df.sort_values("timestamp_ms").reset_index(drop=True)
+    df["agg_trade_id"] = df["agg_trade_id"].astype("int64")
+    # Trades can share a millisecond; without a secondary key the order is
+    # unstable across pandas versions and metrics drift. agg_trade_id is unique.
+    df = df.sort_values(["timestamp_ms", "agg_trade_id"], kind="mergesort")
+    df = df.reset_index(drop=True)
     df["notional"] = df["price"] * df["qty"]
     df["side"] = true_side(df["is_buyer_maker"].to_numpy())
     return df

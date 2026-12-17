@@ -24,7 +24,7 @@ Turned a public `aggTrades` snapshot into the flow-toxicity metrics a quant desk
 
 **Data:** 1,000 trades · 471.3 s · median notional $88.02 · buckets `≤ $30.87` / `≤ $265.49` / `> $265.49`.
 
-**Lee-Ready tick-rule accuracy vs exchange side: 81.7%** (1,000 trades).
+**Lee-Ready tick-rule accuracy vs exchange side: 82.9%** (1,000 trades).
 
 Mean **signed markout** (bps) by size bucket, with sample counts:
 
@@ -44,7 +44,7 @@ Mean **signed markout** (bps) by size bucket, with sample counts:
 | 30s | **+2.11** | 0.77 | **+2.75** |
 | 300s | +3.13 | 2.30 | +1.36 |
 
-**Flow:** trade-flow imbalance **−0.12**, VPIN **0.597** (0.51–0.60 across 10–100 buckets), large-trade notional share **96.1%** (bottom tercile 0.45%).
+**Flow:** trade-flow imbalance **−0.12**, VPIN **0.598** (0.51–0.60 across 10–100 buckets), large-trade notional share **96.1%** (bottom tercile 0.45%).
 
 **Read:** at 5s and 30s, large trades have significantly higher signed markouts than small trades (t ≈ 2.8–2.9) — the direction is right for large flow being more informed. At 1s the gap is noise; at 300s the sample is thin (n ≈ 60–100 per bucket) and the spread is not significant. The 300s numbers are all negative, i.e. the window's drift swamps any size effect by then.
 
@@ -55,7 +55,8 @@ Mean **signed markout** (bps) by size bucket, with sample counts:
 - **Overlapping markouts.** Windows overlap heavily, so the naive i.i.d. t-stat is indicative, not exact.
 - **Size terciles by count**, not notional — the top tercile holds 96% of notional because trade sizes are heavy-tailed.
 - **VPIN from trade prints only**, with whole-trade bucket assignment; its level is sensitive to bucket count (quoted range above).
-- **Lee-Ready accuracy is 81.7%**, so the tick rule is a usable but imperfect substitute where the aggressor flag is absent.
+- **Lee-Ready accuracy is 82.9%**, so the tick rule is a usable but imperfect substitute where the aggressor flag is absent.
+- **Deterministic ordering:** trades are sorted by `(timestamp_ms, agg_trade_id)`. Same-millisecond ties are common, and an unstable sort shifted tick-rule accuracy by 1.2 points between pandas versions — fixed and covered by a test.
 
 ## Reproduce
 
@@ -63,10 +64,10 @@ Mean **signed markout** (bps) by size bucket, with sample counts:
 pip install -r requirements.txt
 python3 scripts/fetch_trades.py            # optional: refresh snapshot (network)
 python3 -m src.run_analysis                # writes results.json
-python3 -m pytest -q                       # 29 tests
+python3 -m pytest -q                       # 30 tests
 ```
 
-## Tests (`pytest -q` → 29 passed)
+## Tests (`pytest -q` → 30 passed)
 
 - markout sign convention (buy/up ⇒ +, sell/down ⇒ +, buy/down ⇒ −), bps scale, horizon → `NaN` beyond sample end, perturbation beyond `t+h` does not change the markout;
 - Lee-Ready tick-rule signs, zero-tick carry, no-lookahead under future perturbation, accuracy;
@@ -83,6 +84,6 @@ src/lee_ready.py           tick rule + accuracy vs exchange side
 src/markout.py             forward reference, signed markouts, buckets, spread
 src/toxicity.py            flow imbalance, VPIN, A/B proxy share
 src/run_analysis.py        main entry -> results.json
-tests/                     29 tests
+tests/                     30 tests
 results.json               committed metrics (directional, counts, spread, flow)
 ```

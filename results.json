@@ -20,7 +20,7 @@
     "median_notional_usd": 88.02
   },
   "lee_ready": {
-    "tick_rule_accuracy_vs_exchange": 0.817,
+    "tick_rule_accuracy_vs_exchange": 0.829,
     "n_trades": 1000
   },
   "size_bucket_bounds_usd": [
@@ -99,7 +99,7 @@
   },
   "flow": {
     "trade_flow_imbalance": -0.1178,
-    "vpin": 0.5973,
+    "vpin": 0.5975,
     "vpin_buckets": 50,
     "vpin_max_bucket": 1.0,
     "small_trade_notional_share": 0.0045,

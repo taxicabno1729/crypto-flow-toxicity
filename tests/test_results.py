@@ -51,3 +51,24 @@ def test_fresh_run_is_self_consistent(monkeypatch):
     assert sum(counts.values()) <= res["data"]["n_trades"]
     lo, hi = res["size_bucket_bounds_usd"]
     assert lo < hi
+
+
+def test_load_orders_same_millisecond_trades_by_agg_trade_id(tmp_path):
+    """Ties in timestamp_ms must be broken deterministically (pandas-version safe)."""
+    from src.run_analysis import load
+
+    import pandas as pd
+
+    rows = [
+        {"agg_trade_id": 3, "price": 11.0, "qty": 1.0, "timestamp_ms": 2000,
+         "is_buyer_maker": True},
+        {"agg_trade_id": 2, "price": 10.0, "qty": 1.0, "timestamp_ms": 1000,
+         "is_buyer_maker": False},
+        {"agg_trade_id": 1, "price": 10.0, "qty": 1.0, "timestamp_ms": 1000,
+         "is_buyer_maker": False},
+    ]
+    path = tmp_path / "trades.csv"
+    pd.DataFrame(rows).to_csv(path, index=False)
+
+    out = load(path)
+    assert list(out["agg_trade_id"]) == [1, 2, 3]
