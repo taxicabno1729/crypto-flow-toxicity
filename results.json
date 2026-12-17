@@ -1,0 +1,108 @@
+{
+  "config": {
+    "symbol": "SOLUSDT",
+    "source": "Binance aggTrades (public REST snapshot)",
+    "horizons_s": [
+      1,
+      5,
+      30,
+      300
+    ],
+    "markout_reference": "last trade price at or before t+h",
+    "side": "exchange aggressor from is_buyer_maker; Lee-Ready tick rule measured for comparison",
+    "size_buckets": "terciles of trade notional"
+  },
+  "data": {
+    "n_trades": 1000,
+    "span_seconds": 471.3,
+    "first_trade_utc": "2026-12-17T15:28:57.243000+00:00",
+    "buyer_maker_share": 0.485,
+    "median_notional_usd": 88.02
+  },
+  "lee_ready": {
+    "tick_rule_accuracy_vs_exchange": 0.817,
+    "n_trades": 1000
+  },
+  "size_bucket_bounds_usd": [
+    30.87,
+    265.49
+  ],
+  "markout_bps": {
+    "1": {
+      "small": 0.4385,
+      "medium": -0.1858,
+      "large": 0.6719,
+      "all": 0.3169
+    },
+    "5": {
+      "small": -0.0905,
+      "medium": -0.1179,
+      "large": 1.5817,
+      "all": 0.4584
+    },
+    "30": {
+      "small": -1.5337,
+      "medium": 0.463,
+      "large": 0.5799,
+      "all": -0.1404
+    },
+    "300": {
+      "small": -5.1085,
+      "medium": -2.5965,
+      "large": -1.9813,
+      "all": -3.147
+    }
+  },
+  "markout_counts": {
+    "1": {
+      "small": 280,
+      "medium": 274,
+      "large": 292
+    },
+    "5": {
+      "small": 329,
+      "medium": 326,
+      "large": 328
+    },
+    "30": {
+      "small": 219,
+      "medium": 261,
+      "large": 205
+    },
+    "300": {
+      "small": 64,
+      "medium": 101,
+      "large": 60
+    }
+  },
+  "markout_spread": {
+    "1": {
+      "large_minus_small_bps": 0.2335,
+      "se_bps": 0.2591,
+      "t_stat": 0.9
+    },
+    "5": {
+      "large_minus_small_bps": 1.6723,
+      "se_bps": 0.5722,
+      "t_stat": 2.92
+    },
+    "30": {
+      "large_minus_small_bps": 2.1136,
+      "se_bps": 0.7676,
+      "t_stat": 2.75
+    },
+    "300": {
+      "large_minus_small_bps": 3.1271,
+      "se_bps": 2.301,
+      "t_stat": 1.36
+    }
+  },
+  "flow": {
+    "trade_flow_imbalance": -0.1178,
+    "vpin": 0.5973,
+    "vpin_buckets": 50,
+    "vpin_max_bucket": 1.0,
+    "small_trade_notional_share": 0.0045,
+    "large_trade_notional_share": 0.9608
+  }
+}
